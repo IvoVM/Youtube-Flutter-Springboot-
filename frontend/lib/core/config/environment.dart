@@ -14,8 +14,7 @@ class Environment {
   /// Prefijo común de API (ajusta si tu controlador usa otro path).
   static const String apiPrefix = '/api';
 
-  /// Ruta relativa a [apiBaseUrl][apiPrefix] (p. ej. para [Dio.options.baseUrl]).
+  /// Rutas relativas a [apiBaseUrl][apiPrefix] (p. ej. con [Dio.options.baseUrl]).
   static const String registerPath = '/auth/register';
-
-  static String get registerUrl => '$apiBaseUrl$apiPrefix$registerPath';
+  static const String loginPath = '/auth/login';
 }

@@ -16,12 +16,20 @@ final class RegisterLoading extends RegisterState {
 }
 
 final class RegisterSuccess extends RegisterState {
-  const RegisterSuccess(this.message);
+  const RegisterSuccess({
+    required this.message,
+    required this.accessToken,
+    required this.userId,
+    required this.userEmail,
+  });
 
   final String message;
+  final String accessToken;
+  final int userId;
+  final String userEmail;
 
   @override
-  List<Object?> get props => [message];
+  List<Object?> get props => [message, accessToken, userId, userEmail];
 }
 
 final class RegisterFailure extends RegisterState {

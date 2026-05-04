@@ -1,29 +1,32 @@
-final class RegisterRequest {
-  const RegisterRequest({
+final class LoginRequest {
+  const LoginRequest({
     required this.email,
     required this.password,
-    this.name,
   });
 
   final String email;
   final String password;
-  final String? name;
 
   Map<String, dynamic> toJson() => {
         'email': email,
         'password': password,
-        if (name != null) 'name': name,
       };
 }
 
-final class RegisterResult {
-  const RegisterResult({
+final class LoginResult {
+  const LoginResult({
     required this.ok,
     this.message,
     this.rawBody,
+    this.accessToken,
+    this.userJson,
   });
 
   final bool ok;
   final String? message;
   final String? rawBody;
+  final String? accessToken;
+
+  /// Map `user` del JSON de login; solo si [ok].
+  final Map<String, dynamic>? userJson;
 }

@@ -22,10 +22,23 @@ final class RegisterRepository implements domain.RegisterRepository {
         Environment.registerPath,
         data: request.toJson(),
       );
+      final data = response.data;
+      String? token;
+      int? uid;
+      String? mail;
+      if (data is Map<String, dynamic>) {
+        token = data['accessToken']?.toString();
+        final idRaw = data['id'];
+        if (idRaw is num) uid = idRaw.toInt();
+        mail = data['email']?.toString();
+      }
       return RegisterResult(
         ok: true,
         message: 'Cuenta creada',
         rawBody: _serializeBody(response.data),
+        accessToken: token,
+        userId: uid,
+        userEmail: mail,
       );
     } on DioException catch (e) {
       final response = e.response;

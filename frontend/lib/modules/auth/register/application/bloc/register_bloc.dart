@@ -31,7 +31,23 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
     );
 
     if (result.ok) {
-      emit(RegisterSuccess(result.message ?? 'Cuenta creada'));
+      final token = result.accessToken;
+      final id = result.userId;
+      final email = result.userEmail;
+      if (token != null && id != null && email != null) {
+        emit(
+          RegisterSuccess(
+            message: result.message ?? 'Cuenta creada',
+            accessToken: token,
+            userId: id,
+            userEmail: email,
+          ),
+        );
+      } else {
+        emit(RegisterFailure(
+          result.message ?? 'Respuesta del servidor incompleta',
+        ));
+      }
     } else {
       emit(RegisterFailure(result.message ?? 'Error'));
     }

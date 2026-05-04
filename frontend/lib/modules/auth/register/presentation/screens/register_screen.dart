@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../core/routing/app_route.dart';
+import '../../../../../core/auth/app_session.dart';
+import '../../../../../core/auth/auth_user.dart';
 import '../../../../../core/components/app_text_field.dart';
 import '../../../../../core/components/auth_form_scaffold.dart';
 import '../../application/bloc/register_bloc.dart';
@@ -48,34 +51,61 @@ class _RegisterScreenState extends State<RegisterScreen> {
         listenWhen: (prev, next) =>
             next is RegisterSuccess || next is RegisterFailure,
         listener: (context, state) {
-          final isSuccess = state is RegisterSuccess;
-          final message = switch (state) {
-            RegisterSuccess(:final message) => message,
-            RegisterFailure(:final message) => message,
-            _ => '',
-          };
-          final scheme = Theme.of(context).colorScheme;
-
-          ScaffoldMessenger.of(context)
-            ..clearSnackBars()
-            ..showSnackBar(
-              SnackBar(
-                content: Text(
-                  message,
-                  style: TextStyle(
-                    color: isSuccess ? Colors.white : scheme.onError,
-                  ),
-                ),
-                backgroundColor:
-                    isSuccess ? Colors.green.shade800 : scheme.error,
+          if (state is RegisterSuccess) {
+            AppSession.setSession(
+              token: state.accessToken,
+              u: AuthUser(
+                id: state.userId,
+                email: state.userEmail,
+                name: null,
               ),
             );
+            ScaffoldMessenger.of(context)
+              ..clearSnackBars()
+              ..showSnackBar(
+                SnackBar(
+                  content: Text(
+                    state.message,
+                    style: const TextStyle(color: Colors.white),
+                  ),
+                  backgroundColor: Colors.green.shade800,
+                ),
+              );
+            Navigator.of(context).pushNamedAndRemoveUntil(
+              AppRoute.home.path,
+              (_) => false,
+            );
+            return;
+          }
+          if (state is RegisterFailure) {
+            final scheme = Theme.of(context).colorScheme;
+            ScaffoldMessenger.of(context)
+              ..clearSnackBars()
+              ..showSnackBar(
+                SnackBar(
+                  content: Text(
+                    state.message,
+                    style: TextStyle(color: scheme.onError),
+                  ),
+                  backgroundColor: scheme.error,
+                ),
+              );
+          }
         },
         builder: (context, state) {
           final loading = state is RegisterLoading;
 
           return AuthFormScaffold(
             title: 'Crear cuenta',
+            actions: [
+              TextButton(
+                onPressed: loading
+                    ? null
+                    : () => Navigator.of(context)
+                        .pushReplacementNamed(AppRoute.login.path),
+                child: const Text('Ya tengo cuenta'),
+              ),
+            ],
             child: Form(
               key: _formKey,
               child: Column(
@@ -114,8 +144,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                     ),
                     validator: (value) {
-                      if (value == null || value.length < 6) {
-                        return 'Mínimo 6 caracteres';
+                      if (value == null || value.length < 8) {
+                        return 'Mínimo 8 caracteres';
                       }
                       return null;
                     },

@@ -1,8 +1,10 @@
 package ivo.backend.controller;
 
+import ivo.backend.dto.LoginRequest;
+import ivo.backend.dto.LoginResponse;
 import ivo.backend.dto.RegisterRequest;
 import ivo.backend.dto.RegisterResponse;
-import ivo.backend.service.UserRegistrationService;
+import ivo.backend.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -15,15 +17,20 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/auth")
 public class AuthController {
 
-    private final UserRegistrationService userRegistrationService;
+    private final AuthService authService;
 
-    public AuthController(UserRegistrationService userRegistrationService) {
-        this.userRegistrationService = userRegistrationService;
+    public AuthController(AuthService authService) {
+        this.authService = authService;
+    }
+
+    @PostMapping("/login")
+    public LoginResponse login(@Valid @RequestBody LoginRequest request) {
+        return authService.login(request);
     }
 
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
     public RegisterResponse register(@Valid @RequestBody RegisterRequest request) {
-        return userRegistrationService.register(request);
+        return authService.register(request);
     }
 }

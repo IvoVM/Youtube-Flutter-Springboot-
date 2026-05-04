@@ -11,13 +11,13 @@ final class RegisterSubmitted extends RegisterEvent {
   const RegisterSubmitted({
     required this.email,
     required this.password,
-    this.displayName,
+    this.name,
   });
 
   final String email;
   final String password;
-  final String? displayName;
+  final String? name;
 
   @override
-  List<Object?> get props => [email, password, displayName];
+  List<Object?> get props => [email, password, name];
 }

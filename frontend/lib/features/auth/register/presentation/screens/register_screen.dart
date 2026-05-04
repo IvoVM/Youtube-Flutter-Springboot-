@@ -35,7 +35,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           RegisterSubmitted(
             email: _email.text.trim(),
             password: _password.text,
-            displayName: _name.text.trim().isEmpty ? null : _name.text.trim(),
+            name: _name.text.trim().isEmpty ? null : _name.text.trim(),
           ),
         );
   }

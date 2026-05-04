@@ -14,5 +14,5 @@ public record RegisterRequest(
         String password,
 
         @Size(max = 120, message = "El nombre no puede superar 120 caracteres")
-        String displayName
+        String name
 ) {}

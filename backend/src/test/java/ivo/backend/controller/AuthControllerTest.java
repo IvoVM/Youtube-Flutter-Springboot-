@@ -6,14 +6,14 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import ivo.backend.config.JwtConfig;
 import ivo.backend.config.SecurityConfig;
-import ivo.backend.dto.LoginRequest;
-import ivo.backend.dto.LoginResponse;
-import ivo.backend.dto.RegisterRequest;
-import ivo.backend.dto.RegisterResponse;
-import ivo.backend.dto.UserPublicDto;
+import ivo.backend.dto.auth.LoginRequest;
+import ivo.backend.dto.auth.LoginResponse;
+import ivo.backend.dto.auth.RegisterRequest;
+import ivo.backend.dto.auth.RegisterResponse;
+import ivo.backend.dto.user.UserPublicDto;
 import ivo.backend.security.JwtAuthenticationFilter;
 import ivo.backend.service.AuthService;
 import java.time.Instant;

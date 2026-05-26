@@ -1,9 +1,9 @@
 package ivo.backend.controller;
 
-import ivo.backend.dto.LoginRequest;
-import ivo.backend.dto.LoginResponse;
-import ivo.backend.dto.RegisterRequest;
-import ivo.backend.dto.RegisterResponse;
+import ivo.backend.dto.auth.LoginRequest;
+import ivo.backend.dto.auth.LoginResponse;
+import ivo.backend.dto.auth.RegisterRequest;
+import ivo.backend.dto.auth.RegisterResponse;
 import ivo.backend.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

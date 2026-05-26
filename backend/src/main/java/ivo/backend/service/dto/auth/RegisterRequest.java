@@ -1,4 +1,4 @@
-package ivo.backend.dto;
+package ivo.backend.dto.auth;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

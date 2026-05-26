@@ -1,4 +1,4 @@
-package ivo.backend.dto;
+package ivo.backend.dto.user;
 
 import java.time.Instant;
 

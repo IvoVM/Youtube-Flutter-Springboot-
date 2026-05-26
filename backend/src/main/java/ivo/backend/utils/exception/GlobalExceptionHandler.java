@@ -1,6 +1,6 @@
 package ivo.backend.exception;
 
-import ivo.backend.dto.ErrorResponse;
+import ivo.backend.dto.error.ErrorResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;

@@ -1,10 +1,10 @@
 package ivo.backend.service;
 
-import ivo.backend.dto.LoginRequest;
-import ivo.backend.dto.LoginResponse;
-import ivo.backend.dto.RegisterRequest;
-import ivo.backend.dto.RegisterResponse;
-import ivo.backend.dto.UserPublicDto;
+import ivo.backend.dto.auth.LoginRequest;
+import ivo.backend.dto.auth.LoginResponse;
+import ivo.backend.dto.auth.RegisterRequest;
+import ivo.backend.dto.auth.RegisterResponse;
+import ivo.backend.dto.user.UserPublicDto;
 import ivo.backend.entity.User;
 import ivo.backend.exception.BusinessException;
 import ivo.backend.repository.UserRepository;

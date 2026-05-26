@@ -1,7 +1,7 @@
 package ivo.backend.security;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import ivo.backend.dto.ErrorResponse;
+import tools.jackson.databind.ObjectMapper;
+import ivo.backend.dto.error.ErrorResponse;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
